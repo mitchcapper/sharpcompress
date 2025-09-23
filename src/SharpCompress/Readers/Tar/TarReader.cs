@@ -87,6 +87,18 @@ public class TarReader : AbstractReader<TarEntry, TarVolume>
         }
 
         ((IStreamStack)rewindableStream).StackSeek(pos);
+        if (ZStandardStream.IsZStandard(rewindableStream))
+        {
+            ((IStreamStack)rewindableStream).StackSeek(pos);
+            var testStream = new ZStandardStream(rewindableStream);
+            if (TarArchive.IsTarFile(testStream))
+            {
+                ((IStreamStack)rewindableStream).StackSeek(pos);
+                return new TarReader(rewindableStream, options, CompressionType.ZStandard);
+            }
+            throw new InvalidFormatException("Not a tar file.");
+        }
+        ((IStreamStack)rewindableStream).StackSeek(pos);
         if (LZipStream.IsLZipFile(rewindableStream))
         {
             ((IStreamStack)rewindableStream).StackSeek(pos);
