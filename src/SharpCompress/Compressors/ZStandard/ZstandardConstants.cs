@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace SharpCompress.Compressors.ZStandard;
+
 internal class ZstandardConstants
 {
     /// <summary>

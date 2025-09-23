@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using SharpCompress.IO;
 
 namespace SharpCompress.Compressors.ZStandard;
+
 internal class ZStandardStream : ZstdSharp.DecompressionStream, IStreamStack
 {
 #if DEBUG_STREAMS
@@ -26,7 +27,9 @@ internal class ZStandardStream : ZstdSharp.DecompressionStream, IStreamStack
     }
 
     private readonly Stream stream;
+
     Stream IStreamStack.BaseStream() => stream;
+
     void IStreamStack.SetPosition(long position) { }
 
     internal static bool IsZStandard(Stream stream)
@@ -40,13 +43,15 @@ internal class ZStandardStream : ZstdSharp.DecompressionStream, IStreamStack
         return true;
     }
 
-    public ZStandardStream(Stream baseInputStream) : base(baseInputStream)
+    public ZStandardStream(Stream baseInputStream)
+        : base(baseInputStream)
     {
         this.stream = baseInputStream;
 #if DEBUG_STREAMS
-            this.DebugConstruct(typeof(ZStandardStream));
+        this.DebugConstruct(typeof(ZStandardStream));
 #endif
     }
+
     /// <summary>
     /// The current position within the stream.
     /// Throws a NotSupportedException when attempting to set the position
